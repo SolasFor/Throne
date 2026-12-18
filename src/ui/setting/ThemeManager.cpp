@@ -23,6 +23,7 @@
 #include <cmath>
 
 #include "include/ui/setting/ThemeManager.hpp"
+#include "include/ui/solas/SolasTheme.hpp"
 
 #include <QGlobalStatic>
 
@@ -463,8 +464,12 @@ void ThemeManager::ApplyTheme(const QString &theme, bool force) {
 
     const auto lowerTheme = theme.toLower();
     const auto &themes = customThemes();
-    const bool leavingCustom = themes.contains(current_theme.toLower());
-    const bool enteringCustom = themes.contains(lowerTheme);
+    // Solas Edition: "Claude Dark", "Claude Light", "MCP App Dark" and "MCP App Light" come from SolasTheme.hpp.
+    const bool enteringSolas = Solas::isSolasTheme(theme);
+    const bool leavingSolas = Solas::isSolasTheme(current_theme);
+    const bool leavingCustom = themes.contains(current_theme.toLower()) || leavingSolas;
+    const bool enteringCustom = themes.contains(lowerTheme) || enteringSolas;
+    const Solas::Tokens solas = enteringSolas ? Solas::makeTokens(theme) : Solas::Tokens{};
     const ThemeColors colors = themes.value(lowerTheme);
 
     QString themeSheet;
@@ -472,7 +477,21 @@ void ThemeManager::ApplyTheme(const QString &theme, bool force) {
     bool macosPane = false;
     bool softSelection = false;
 
-    if (enteringCustom) {
+    if (enteringSolas) {
+        // Fusion draws every control from the palette and the sheet, so the Solas theme colours reach all of them.
+        qApp->setStyleSheet("");
+        if (auto *fusion = QStyleFactory::create(QStringLiteral("Fusion"))) qApp->setStyle(fusion);
+        qApp->setPalette(Solas::makePalette(solas));
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+        requestColorScheme(solas.dark ? Qt::ColorScheme::Dark : Qt::ColorScheme::Light);
+#endif
+        themeSheet = Solas::styleSheet(solas);
+    } else if (enteringCustom) {
+        if (leavingSolas) {
+            // Solas themes switched the style to Fusion; the other custom themes paint over the system style.
+            qApp->setStyleSheet("");
+            qApp->setStyle(system_style_name);
+        }
         // The whole palette goes on first, or a colour role leaks from Qt or the previous theme.
         qApp->setPalette(buildThemePalette(colors));
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
@@ -510,12 +529,15 @@ void ThemeManager::ApplyTheme(const QString &theme, bool force) {
     m_softTableSelection = softSelection;
 
     // Inner radius of the pane's one-pixel border; square themes must also clear old masks.
-    m_paneCornerRadius = macosPane ? 5 : (windows11Tabs || lowerTheme == "qdarkstyle" ? 3 : 0);
+    m_paneCornerRadius = enteringSolas ? (solas.mcp ? 11 : 9)
+                                       : (macosPane ? 5 : (windows11Tabs || lowerTheme == "qdarkstyle" ? 3 : 0));
 
     // After setStyle(), which reinstalls the style's palette. Setting the sheet last is also
     // what clears the render-rule cache; a bare setPalette() does not.
     tokens = resolveTokens(qApp->palette());
-    if (enteringCustom) {
+    if (enteringSolas) {
+        Solas::fillThemeTokens(tokens, solas);
+    } else if (enteringCustom) {
         tokens.runningRow = colors.runningRow;
         tokens.onRunningRow = separate(colors.link, colors.runningRow, 4.5);
         tokens.runningMark = colors.link;
