@@ -1,94 +1,79 @@
 <div align="center">
 
-<img src="res/public/Throne.png" width="128" alt="Throne logo">
+<img src="res/public/Throne.png" width="128" alt="Throne Solas Edition">
 
-# Throne
+# Throne — Solas Edition
 
-**Cross-platform Qt desktop proxy client, powered by [sing-box](https://github.com/SagerNet/sing-box)**
+**Десктопный прокси-клиент на Qt и [sing-box](https://github.com/SagerNet/sing-box) — с тёплыми темами Claude, быстрыми правилами и редактором правил маршрутизации**
 
-[![Release](https://img.shields.io/github/v/release/throneproj/Throne?style=flat-square&label=release&color=2F80ED)](https://github.com/throneproj/Throne/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/throneproj/Throne/total?style=flat-square&logo=github&label=downloads)](https://github.com/throneproj/Throne/releases)
-[![Stars](https://img.shields.io/github/stars/throneproj/Throne?style=flat-square&logo=github&label=stars)](https://github.com/throneproj/Throne/stargazers)
-[![License](https://img.shields.io/github/license/throneproj/Throne?style=flat-square&color=6E7781)](LICENSE)
-[![Telegram](https://img.shields.io/badge/Telegram-@ThroneProj-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/ThroneProj)
-[![Sponsor](https://img.shields.io/badge/Sponsor-Throne-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white)](#supporting-throne)
+[![Release](https://img.shields.io/github/v/release/SolasFor/Throne?style=flat-square&label=релиз&color=D97757)](https://github.com/SolasFor/Throne/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/SolasFor/Throne/total?style=flat-square&logo=github&label=загрузки&color=C96442)](https://github.com/SolasFor/Throne/releases)
+[![License](https://img.shields.io/github/license/SolasFor/Throne?style=flat-square&label=лицензия&color=87867F)](LICENSE)
 
 </div>
 
-Throne manages proxy profiles and subscriptions, routes traffic with rule-based routing profiles, and works either as a system proxy or in Tun mode. It also runs headless, as a service or in a container, controlled with [thronectl](https://github.com/throneproj/Throne-api): see [Headless Throne](https://throneproj.github.io/headless/).
+Throne — Solas Edition основан на [throneproj/Throne](https://github.com/throneproj/Throne) **1.4.7** (общая git-история с `upstream` для обновления через `git rebase`). Он управляет прокси-профилями и подписками, направляет трафик по профилям маршрутизации и работает как системный прокси или в режиме Tun. В этой версии к нему добавлены свои темы оформления и инструменты, чтобы быстро добавлять, менять и удалять правила маршрутизации — в том числе для запущенных программ.
 
-<p align="center">
-  <img width="1002" height="788" alt="image" src="https://github.com/user-attachments/assets/60205ed1-94d4-421d-a4f7-c1abe4b03d91" />
-</p>
+## Возможности Solas Edition
 
-## Installation
+### Темы Claude и MCP App
 
-Portable ZIPs and installers for every platform are on [GitHub Releases](https://github.com/throneproj/Throne/releases). The [installation guide](https://throneproj.github.io/get_started/installation/) covers the rest, including the Linux install script, the APT and RPM repositories, the AUR, the other package managers and building from source.
+- **Claude Dark / Claude Light** — тёплая палитра в стиле Claude: фон `#21201E` в тёмном варианте и `#FAF9F5` в светлом, акцент `#D97757` / `#C96442`. Скруглённые кнопки, поля, меню и вкладки, мягкая подсветка при наведении и фокусе.
+- **MCP App Dark / MCP App Light** — оформление Island graphite & porcelain из [SolasFor/MCP-app](https://github.com/SolasFor/MCP-app): холодные графитовые (`#151617` / `#191B21`) и фарфоровые (`#F7F8F9` / `#FBFCFE`) поверхности с тонким диагональным градиентом фона, чёткие скруглённые рамки, вкладки с градиентным подчёркиванием Cyan → Blue → Violet, акцентные стально-синие кнопки по умолчанию, кольца фокуса 2 px и утопленные полосы прокрутки.
 
-### macOS
-Apple platforms have a very strict security policy and since Throne does not have a signed certificate, you will have to remove the quarantine using `xattr -d com.apple.quarantine /path/to/throne.app`. Move `Throne.app` to `/Applications` before the first launch — the built-in privilege escalation opens `Terminal` to make the core setuid-root, and that step can fail while the app is still inside `~/Downloads`.
+Все четыре темы — обычные пункты в списке тем в настройках, рядом с остальными: выбранная применяется сразу и сохраняется как любая другая; цвета списка серверов, графиков, лога и вкладки «Правила» подстраиваются под тему. Если переключиться на другую тему, возвращается системный стиль.
 
-The Homebrew cask (macOS 14.4 or newer, Apple Silicon and Intel) does both for you; update with `brew upgrade --cask throne`.
-```bash
-brew install --cask throneproj/tap/throne
-```
+> В прежних версиях была отдельная «Тема Solas» в меню программы. Её больше нет: если она была включена, один раз выберите Claude Dark, Claude Light, MCP App Dark или MCP App Light в настройках.
 
-## Supported protocols
+### Вкладка «Правила»
 
-- SOCKS
-- HTTP(S)
-- Shadowsocks
-- Trojan
-- VMess
-- VLESS
-- TUIC
-- Hysteria
-- Hysteria2
-- AnyTLS
-- Mieru
-- Snell
-- NaïveProxy
-- TrustTunnel
-- ShadowTLS
-- WireGuard
-- AmneziaWG
-- MASQUE (Cloudflare WARP)
-- MASQUE IP (RFC 9484 CONNECT-IP, e.g. 3x-ui)
-- SSH
-- DNSTT / VayDNS
-- MasterDNS
-- Xray VLESS (XHTTP/XDRIVE)
-- OpenVPN/OpenConnect
-- IKEv2
-- Custom Outbound (Both sing-box and Xray)
-- Custom Config (Both sing-box and Xray)
-- Chaining outbounds
-- Extra Core
+Нижняя панель → **Правила** (**Управление маршрутами**). Вкладка открывает правила активного профиля маршрутизации. Поддерживаются 3 типа правил: **по домену** (`domain:`), **по домену и поддомену** (`suffix:`) и **по имени процесса** (`processName:`); прочие правила профиля сохраняются без изменений.
 
-## Subscription Formats
+- **Вкладки «Процессы» и «Домены»** — раздельные компактные табличные списки с чередующейся подсветкой строк, количеством правил на бейдже, встроенным редактированием прямо в строке и выбором направления (`Через прокси`, `Напрямую`, `Блокировать`, `WARP-bypass`).
+- **Процессы** — компактные строки с иконкой и именем процесса, автодополнением, кнопкой `...` для выбора исполняемого файла, кнопкой **Добавить** (добавляет строку для ввода) и **Запущенные процессы…** (добавление по имени процесса из запущенных или недавно подключавшихся программ).
+- **Домены** — строки с выбором типа (**По домену и поддомену** / **По домену**), вводом домена и кнопкой **Добавить**.
+- **Поиск и массовые действия** — строка поиска по правилам и кнопка **Направить выбранные…** для смены направления или удаления сразу нескольких отмеченных строк.
+- **Сохранение и перезагрузка прокси** — все изменения (добавление, правка значения, смена типа или направления, удаление, массовые действия) накапливаются в редакторе и применяются кнопкой **Сохранить** (`Ctrl+S`) с автоматической перезагрузкой запущенного прокси. `Esc` отменяет правку в строке, кнопка **Обновить** перечитывает активный профиль.
 
-Various formats are supported, including share links, various JSON representation of sing-box configs, and v2rayN link format as well as limited support for Shadowsocks and Clash formats.
+Если правило с таким значением уже есть в другом списке или у другого сервера, при сохранении оно переносится, а не дублируется.
 
-Deep links are also supported, read the [documentation](https://throneproj.github.io/advanced/deeplinks/) for more information.
+### Быстрые правила — `Ctrl+R`
 
-## Supporting Throne
+Окно для правил активного профиля маршрутизации, открывается по `Ctrl+R` или из меню маршрутизации.
 
-If Throne is useful to you, you can support its development through [GitHub Sponsors](https://github.com/sponsors/Mahdi-zarei) or with a crypto donation to one of these addresses:
+- Тип правила (по домену и поддомену, по домену, по имени процесса), значение и действие: через прокси, напрямую, блокировать, WARP-bypass.
+- Та же проверка при вводе и тот же перенос строки из другого списка, что и на вкладке «Правила».
+- Списки правил по действиям с правкой целиком.
+- Импорт и экспорт профиля маршрутизации: JSON `throne-route-profile` или ссылка `throne://`.
 
-| Coin | Network | Address |
-|:--|:--|:--|
-| **USDT** · **TRX** | TRON (TRC20) | `THR2gbWMaTZh8ACk3VYAAyNRVffvdTRikj` |
-| **USDT** · **USDC** | BNB Smart Chain (BEP20) · Ethereum (ERC20) | `0x7c2dF1867f5AaEE807a835fB3c55E4de4507888A` |
-| **XMR** | Monero | `4AYwwN8qMQCSUb3XfwzfrLNPMHfDme6U7CmNtQY4idCF8GtHHLG68VA3iZK867ypuKFr8J7CjXiJ96eFUA2T6aLVRUbgY3A` |
+Профили, заданные сырым JSON, защищённые и обновляемые по ссылке или подпиской, ни окно, ни вкладка «Правила» не меняют — причина показывается над формой.
 
-## Credits
+Готовый профиль маршрутизации для Windows (процессы, домены, DNS) — в репозитории [SolasFor/Configs](https://github.com/SolasFor/Configs).
 
-- [SagerNet/sing-box](https://github.com/SagerNet/sing-box)
-- [XTLS/Xray-core](https://github.com/xtls/xray-core)
-- [Qv2ray](https://github.com/Qv2ray/Qv2ray)
-- [Qt](https://www.qt.io/)
-- [simple-protobuf](https://github.com/tonda-kriz/simple-protobuf)
-- [fkYAML](https://github.com/fktn-k/fkYAML)
-- [quirc](https://github.com/dlbeer/quirc)
-- [srombauts/sqlitecpp](https://github.com/srombauts/sqlitecpp)
-- Service logos: [Simple Icons](https://github.com/simple-icons/simple-icons), [theSVG](https://github.com/glincker/thesvg) and [selfh.st/icons](https://github.com/selfhst/icons) (CC BY 4.0)
+## Скачать
+
+Готовые сборки Windows x64 — на странице [Releases](https://github.com/SolasFor/Throne/releases/latest):
+
+| Вариант | Файл |
+|:--|:--|
+| Portable x64 | `Throne-<версия>-windows64.zip` |
+| Установщик Windows | `Throne-<версия>-windows64-setup.exe` |
+
+Portable-версию достаточно распаковать и запустить `Throne.exe`.
+
+## Протоколы
+
+SOCKS, HTTP(S), Shadowsocks, Trojan, VMess, VLESS, TUIC, Hysteria, Hysteria2, AnyTLS, Mieru, Snell, NaïveProxy, Juicity, TrustTunnel, ShadowTLS, WireGuard, AmneziaWG, MASQUE, SSH, DNSTT / VayDNS, MasterDNS, Xray VLESS (XHTTP / XDRIVE), OpenVPN / OpenConnect, собственные outbound и конфиги sing-box и Xray, цепочки outbound.
+
+Подписки: ссылки, JSON-конфиги sing-box, формат ссылок v2rayN, частично Shadowsocks и Clash.
+
+## Сборка
+
+- **GitHub Actions:** Actions → **Windows build** → Run workflow, ветка `dev`, `version` — номер версии (например, `1.2.0`). Если отметить `publish`, сборка опубликует GitHub Release `v<version>`, иначе сохранит файлы в артефакты запуска.
+- **Локально на Windows:** `powershell -ExecutionPolicy Bypass -File packaging\build.ps1` (с флагом `-SkipInstaller` собирает только portable).
+
+История изменений — в [CHANGELOG.md](CHANGELOG.md).
+
+## Лицензия
+
+[GPL-3.0](LICENSE).
